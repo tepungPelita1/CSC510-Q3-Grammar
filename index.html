@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Analyzer Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: #f1f5f9;
+            padding-bottom: 60px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 0 20px rgba(59, 130, 246, 0.3);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6, #60a5fa);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-icon {
+            font-size: 2.5rem;
+        }
+
+        .header-title h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-subtitle {
+            color: #60a5fa;
+            font-size: 0.9rem;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .left-column {
+            min-width: 0;
+        }
+
+        .info-panel {
+    position: sticky;
+    top: 2rem;
+}
+
+
+       .info-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.info-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.info-panel::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+}
+
+.info-panel::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+
+        .panel-title {
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-card.card-vocabulary {
+            border-left-color: #8b5cf6;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, #1e293b 100%);
+        }
+
+        .info-card.card-terminals {
+            border-left-color: #3b82f6;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, #1e293b 100%);
+        }
+
+        .info-card.card-start {
+            border-left-color: #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, #1e293b 100%);
+        }
+
+        .info-card.card-productions {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, #1e293b 100%);
+        }
+
+        .info-card.card-chomsky {
+            border-left-color: #ef4444;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, #1e293b 100%);
+        }
+
+        .info-card-title {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card-content {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .info-card-example {
+            background: #0f172a;
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border: 1px solid #334155;
+        }
+
+        .chomsky-list {
+            margin-top: 0.75rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .chomsky-item {
+            background: #0f172a;
+            border-radius: 6px;
+            padding: 0.75rem;
+            border-top: 3px solid;
+        }
+
+        .chomsky-item:nth-child(1) { border-top-color: #10b981; }
+        .chomsky-item:nth-child(2) { border-top-color: #3b82f6; }
+        .chomsky-item:nth-child(3) { border-top-color: #f59e0b; }
+        .chomsky-item:nth-child(4) { border-top-color: #ef4444; }
+
+        .chomsky-item-title {
+            font-weight: bold;
+            color: #f1f5f9;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .chomsky-item-desc {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        .chomsky-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #334155;
+        }
+
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .card-header-icon {
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .form-label-icon {
+            font-size: 1.2rem;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-size: 0.95rem;
+        }
+
+        .hint {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            background: #334155;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: #f1f5f9;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #0f172a;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+            background-size: 200% 100%;
+            animation: progressAnimation 1.5s ease-in-out infinite;
+        }
+
+        @keyframes progressAnimation {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .result-type {
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .result-type.type-3 {
+            border-color: #10b981;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .result-type.type-2 {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .result-type.type-1 {
+            border-color: #f59e0b;
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .result-type.type-0 {
+            border-color: #ef4444;
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+    .strings-output {
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    padding: 1rem;
+    min-height: 120px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.string-chip{
+    background:#1e293b;
+    border:1px solid #334155;
+    padding:0.5rem 0.9rem;
+    border-radius:20px;
+    color:#60a5fa;
+    font-size:0.9rem;
+}
+
+
+
+        .strings-output::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .strings-output::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+
+        .strings-output::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        .strings-output::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        .status-bar {
+            background: #1e293b;
+            border-top: 2px solid #3b82f6;
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-text {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .version {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .empty-state {
+            color: #64748b;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .info-panel {
+                position: static;
+                max-height: none;
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                padding: 0 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-title h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="header-icon">⚡</div>
+            <div class="header-title">
+                <h1>Grammar Analyzer</h1>
+                <div class="header-subtitle">Formal Language Theory • CSC510</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="left-column">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-header-icon">📝</span>
+                    Grammar Definition
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="form-label-icon">🔤</span>
+                        Vocabulary (V)
+                    </label>
+                    <input type="text" id="vocabulary" placeholder="S, A, B, a, b" value="S, A, B, a, b">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="form-label-icon">📌</span>
+                        Terminals (T)
+                    </label>
+                    <input type="text" id="terminals" placeholder="a, b" value="a, b">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="form-label-icon">🎯</span>
+                        Start Symbol (S)
+                    </label>
+                    <input type="text" id="startSymbol" placeholder="S" value="S">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="form-label-icon">📐</span>
+                        Productions (P)
+                    </label>
+                    <textarea id="productions" placeholder="S -> AB, A -> ab, B -> bb">S -> AB, A -> ab, B -> bb</textarea>
+                    <div class="hint">💡 Use -> for rules, | for alternatives, e for epsilon (ε)</div>
+                </div>
+
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-bar-fill"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="clearForm()">
+                        <span>🗑️</span>
+                        Clear
+                    </button>
+                    <button class="btn-primary" id="analyzeBtn" onclick="analyzeGrammar()">
+                        <span>🚀</span>
+                        Analyze Grammar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-header-icon">📊</span>
+                    Analysis Results
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="form-label-icon">🎓</span>
+                        Grammar Classification
+                    </label>
+                    <div class="result-type" id="grammarType">
+                        ⏳ Run analysis to see results
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="form-label-icon">✨</span>
+                        Generated Strings
+                    </label>
+                    <div class="strings-output" id="stringsOutput">
+                        <div class="empty-state">Strings will appear here after analysis...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="panel-title">
+                <span>📚</span>
+                PSG Input Guide & Grammar Theory
+            </div>
+
+            <div class="info-card card-vocabulary">
+                <div class="info-card-title">
+                    <span>🔤</span>
+                    Vocabulary (V)
+                </div>
+                <div class="info-card-content">
+                    All symbols used in the grammar, including both terminals and non-terminals.
+                    <div class="info-card-example">
+                        Example: S, A, B, a, b
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card card-terminals">
+                <div class="info-card-title">
+                    <span>📌</span>
+                    Terminals (T)
+                </div>
+                <div class="info-card-content">
+                    Symbols that appear in the final generated strings. These are usually lowercase letters or digits.
+                    <div class="info-card-example">
+                        Example: a, b, 0, 1
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card card-start">
+                <div class="info-card-title">
+                    <span>🎯</span>
+                    Start Symbol (S)
+                </div>
+                <div class="info-card-content">
+                    The main starting variable of the grammar. Derivations always begin from this symbol (commonly S).
+                    <div class="info-card-example">
+                        Example: S
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card card-productions">
+                <div class="info-card-title">
+                    <span>📐</span>
+                    Productions (P)
+                </div>
+                <div class="info-card-content">
+                    Rules written in the form: <strong>A → αβ</strong>
+                    <br>
+                    Use the symbol <strong>|</strong> to represent alternatives.
+                    <div class="info-card-example">
+                        Example: A → aB | b<br>
+                        Means: A → aB or A → b
+                    </div>
+                </div>
+            </div>
+
+            <div class="chomsky-section">
+                <div class="panel-title">
+                    <span>🧠</span>
+                    Chomsky Hierarchy
+                </div>
+                <div class="chomsky-list">
+                    <div class="chomsky-item">
+                        <div class="chomsky-item-title">Type 3 — Regular</div>
+                        <div class="chomsky-item-desc">At most one non-terminal on right side.</div>
+                    </div>
+                    <div class="chomsky-item">
+                        <div class="chomsky-item-title">Type 2 — Context-Free</div>
+                        <div class="chomsky-item-desc">Exactly one non-terminal on left side.</div>
+                    </div>
+                    <div class="chomsky-item">
+                        <div class="chomsky-item-title">Type 1 — Context-Sensitive</div>
+                        <div class="chomsky-item-desc">Length of left ≤ right side.</div>
+                    </div>
+                    <div class="chomsky-item">
+                        <div class="chomsky-item-title">Type 0 — Unrestricted</div>
+                        <div class="chomsky-item-desc">No restrictions on productions.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <div class="status-text" id="statusText">● Ready</div>
+        <div class="version">v2.0.0</div>
+    </div>
+
+    <script>
+        class GrammarAnalyzer {
+            constructor(vocabulary, terminals, startSymbol, productions) {
+                this.vocabulary = new Set(vocabulary.split(',').map(v => v.trim()).filter(v => v));
+                this.terminals = new Set(terminals.split(',').map(t => t.trim()).filter(t => t));
+                this.nonTerminals = new Set([...this.vocabulary].filter(v => !this.terminals.has(v)));
+                this.startSymbol = startSymbol.trim();
+                this.productions = this.parseProductions(productions);
+            }
+
+            parseProductions(prodText) {
+                const rules = [];
+                prodText = prodText.replace(/ε/g, 'e').replace(/ϵ/g, 'e').replace(/epsilon/g, 'e');
+                const rawRules = prodText.replace(/\n/g, ',').split(',');
+                
+                for (let rule of rawRules) {
+                    rule = rule.trim();
+                    if (!rule) continue;
+                    
+                    if (rule.includes('->')) {
+                        const [lhs, rhsPart] = rule.split('->').map(s => s.trim());
+                        
+                        if (rhsPart.includes('|')) {
+                            const alternatives = rhsPart.split('|');
+                            for (let alt of alternatives) {
+                                alt = alt.trim();
+                                if (alt) rules.push([lhs, alt]);
+                            }
+                        } else {
+                            if (rhsPart) rules.push([lhs, rhsPart]);
+                        }
+                    }
+                }
+                return rules;
+            }
+
+            determineType() {
+                if (this.productions.length === 0) {
+                    return [0, "Unrestricted Grammar (Type 0)"];
+                }
+
+                let isType1 = true;
+                let isType2 = true;
+                let isType3 = true;
+
+                for (let [lhs, rhs] of this.productions) {
+                    const lenLhs = lhs.length;
+                    const lenRhs = rhs === 'e' ? 0 : rhs.length;
+
+                    if (rhs === 'e') {
+                        if (lhs !== this.startSymbol) {
+                            isType1 = false;
+                        } else {
+                            for (let [_, r] of this.productions) {
+                                if (r.includes(this.startSymbol) && r !== 'e') {
+                                    isType1 = false;
+                                    break;
+                                }
+                            }
+                        }
+                    } else if (lenLhs > lenRhs) {
+                        isType1 = false;
+                    }
+
+                    if (lenLhs !== 1 || !this.nonTerminals.has(lhs)) {
+                        isType2 = false;
+                        isType3 = false;
+                    }
+
+                    if (isType3 && lenLhs === 1 && this.nonTerminals.has(lhs)) {
+                        if (rhs === 'e') continue;
+
+                        let validT3 = true;
+                        let nonTerminalCount = 0;
+                        let nonTerminalPosition = -1;
+
+                        for (let i = 0; i < rhs.length; i++) {
+                            const char = rhs[i];
+                            if (this.nonTerminals.has(char)) {
+                                nonTerminalCount++;
+                                nonTerminalPosition = i;
+                            } else if (!this.terminals.has(char)) {
+                                validT3 = false;
+                                break;
+                            }
+                        }
+
+                        if (nonTerminalCount > 1) validT3 = false;
+                        else if (nonTerminalCount === 1 && nonTerminalPosition !== rhs.length - 1) validT3 = false;
+
+                        if (!validT3) isType3 = false;
+                    }
+                }
+
+                if (isType3) return [3, "Regular Grammar"];
+                if (isType2) return [2, "Context-Free Grammar"];
+                if (isType1) return [1, "Context-Sensitive Grammar"];
+                return [0, "Unrestricted Grammar"];
+            }
+
+            generateStrings(maxDepth = 15, maxResults = 20) {
+                const results = new Set();
+                const queue = [[this.startSymbol, 0]];
+                const visited = new Set([this.startSymbol]);
+
+                while (queue.length > 0 && results.size < maxResults) {
+                    const [current, depth] = queue.shift();
+
+                    let isTerminalString = true;
+                    for (let char of current) {
+                        if (this.nonTerminals.has(char)) {
+                            isTerminalString = false;
+                            break;
+                        }
+                    }
+
+                    if (isTerminalString) {
+                        results.add(current === '' ? 'ε' : current);
+                        continue;
+                    }
+
+                    if (depth >= maxDepth) continue;
+
+                    for (let [lhs, rhs] of this.productions) {
+                        const rhsActual = rhs === 'e' ? '' : rhs;
+
+                        let startIdx = 0;
+                        while (true) {
+                            const idx = current.indexOf(lhs, startIdx);
+                            if (idx === -1) break;
+
+                            const newStr = current.substring(0, idx) + rhsActual + current.substring(idx + lhs.length);
+
+                            if (newStr.length <= 30 && !visited.has(newStr)) {
+                                visited.add(newStr);
+                                queue.push([newStr, depth + 1]);
+                            }
+
+                            startIdx = idx + 1;
+                        }
+                    }
+                }
+
+                return Array.from(results).sort((a, b) => {
+                    const lenA = a === 'ε' ? 0 : a.length;
+                    const lenB = b === 'ε' ? 0 : b.length;
+                    if (lenA !== lenB) return lenA - lenB;
+                    return a.localeCompare(b);
+                });
+            }
+        }
+
+        function setStatus(text) {
+            document.getElementById('statusText').textContent = text;
+        }
+
+        function showProgress(show) {
+            document.getElementById('progressBar').style.display = show ? 'block' : 'none';
+        }
+
+        function clearForm() {
+            document.getElementById('vocabulary').value = '';
+            document.getElementById('terminals').value = '';
+            document.getElementById('startSymbol').value = '';
+            document.getElementById('productions').value = '';
+            
+            const typeDiv = document.getElementById('grammarType');
+            typeDiv.textContent = '⏳ Run analysis to see results';
+            typeDiv.className = 'result-type';
+            
+            document.getElementById('stringsOutput').innerHTML = '<div class="empty-state">Strings will appear here after analysis...</div>';
+            setStatus('● Form cleared');
+        }
+
+        async function analyzeGrammar() {
+            const vocabulary = document.getElementById('vocabulary').value;
+            const terminals = document.getElementById('terminals').value;
+            const startSymbol = document.getElementById('startSymbol').value;
+            const productions = document.getElementById('productions').value;
+
+            if (!vocabulary || !terminals || !startSymbol || !productions) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            analyzeBtn.disabled = true;
+            showProgress(true);
+            setStatus('⚡ Analyzing grammar...');
+
+            await new Promise(resolve => setTimeout(resolve, 700));
+
+            try {
+                const analyzer = new GrammarAnalyzer(vocabulary, terminals, startSymbol, productions);
+                const [typeCode, typeDesc] = analyzer.determineType();
+                const strings = analyzer.generateStrings(15, 20);
+
+                await new Promise(resolve => setTimeout(resolve, 500));
+
+                const typeDiv = document.getElementById('grammarType');
+                const icons = { 3: '🟢', 2: '🔵', 1: '🟡', 0: '🔴' };
+                
+                typeDiv.textContent = `${icons[typeCode]} Type ${typeCode}: ${typeDesc}`;
+                typeDiv.className = `result-type type-${typeCode}`;
+
+                const stringsDiv = document.getElementById('stringsOutput');
+                if (strings.length === 0) {
+                    stringsDiv.innerHTML = '<div class="empty-state">⚠️ No strings found within search limits.</div>';
+                } else {
+                    stringsDiv.innerHTML = strings
+    .map(s => `<span class="string-chip">${s}</span>`)
+    .join('');
+
+                }
+
+                setStatus('✅ Analysis complete');
+            } catch (error) {
+                alert('Analysis failed: ' + error.message);
+                setStatus('● Error occurred');
+            } finally {
+                showProgress(false);
+                analyzeBtn.disabled = false;
+            }
+        }
+
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                analyzeGrammar();
+            }
+        });
+    </script>
+</body>
+</html>
