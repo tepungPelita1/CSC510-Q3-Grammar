@@ -518,19 +518,20 @@
         }
 
         .member-photo {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            margin: 0 auto 1rem auto;
-            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: white;
-            border: 3px solid #334155;
-            transition: border-color 0.3s ease;
-        }
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin: 0 auto 1rem auto;
+    border: 3px solid #334155;
+    overflow: hidden;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 
         .team-member:hover .member-photo {
             border-color: #3b82f6;
@@ -787,32 +788,47 @@
             Our Team
         </div>
         <div class="team-grid">
-            <div class="team-member">
-                <div class="member-photo"></div>
-                <div class="member-name">NURUL ALIEYAH BINTI AZAM</div>
-                <div class="member-role">Advisor</div>
-            </div>
-            <div class="team-member">
-                <div class="member-photo"></div>
-                <div class="member-name">MUHAMMAD AKMAL SYAKIRIN BIN MOHD FAISAL</div>
-                <div class="member-role">2025226096</div>
-            </div>
-            <div class="team-member">
-                <div class="member-photo"></div>
-                <div class="member-name">AHMAD IFFAT BIN ISKANDAR DZALMAN</div>
-                <div class="member-role">2025428128</div>
-            </div>
-            <div class="team-member">
-                <div class="member-photo"></div>
-                <div class="member-name">MUHAMMAD AFIQ BIN AZMAN</div>
-                <div class="member-role">2025229238</div>
-            </div>
-            <div class="team-member">
-                <div class="member-photo"></div>
-                <div class="member-name">NORSHUAIZAM BIN ABDUL SHUKOR</div>
-                <div class="member-role">2025229096</div>
-            </div>
+    <div class="team-member">
+        <div class="member-photo">
+            <img src="images/misss.png" alt="Miss Nurul">
         </div>
+        <div class="member-name">MISS NURUL ALIEYAH BINTI AZAM</div>
+        <div class="member-role">Advisor</div>
+    </div>
+
+    <div class="team-member">
+        <div class="member-photo">
+            <img src="images/Kirin.png" alt="Akmal">
+        </div>
+        <div class="member-name">MUHAMMAD AKMAL SYAKIRIN BIN MOHD FAISAL</div>
+        <div class="member-role">2025226096</div>
+    </div>
+
+    <div class="team-member">
+        <div class="member-photo">
+            <img src="images/iffat.png" alt="Iffat">
+        </div>
+        <div class="member-name">AHMAD IFFAT BIN ISKANDAR DZALMAN</div>
+        <div class="member-role">2025428128</div>
+    </div>
+
+    <div class="team-member">
+        <div class="member-photo">
+            <img src="images/Afiq.jpg" alt="Afiq">
+        </div>
+        <div class="member-name">MUHAMMAD AFIQ BIN AZMAN</div>
+        <div class="member-role">2025229238</div>
+    </div>
+
+    <div class="team-member">
+        <div class="member-photo">
+            <img src="images/ajam.png" alt="Ajam">
+        </div>
+        <div class="member-name">NORSHUAIZAM BIN ABDUL SHUKOR</div>
+        <div class="member-role">2025229096</div>
+    </div>
+</div>
+
     </div>
 
     <div class="status-bar">
