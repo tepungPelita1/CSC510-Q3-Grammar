@@ -41,7 +41,33 @@
             margin: 0 auto;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 1rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+            transform: scale(1.05);
         }
 
         .header-icon {
@@ -72,15 +98,12 @@
             min-width: 0;
         }
 
-        .info-panel {
-    position: sticky;
-    top: 2rem;
+       .info-panel {
+    padding-right: 0.5rem;
 }
 
 
- 
-
-
+        
         .panel-title {
             color: #f1f5f9;
             font-size: 1.1rem;
@@ -380,22 +403,36 @@
             background: rgba(239, 68, 68, 0.1);
         }
 
-    .strings-output {
-    background: #0f172a;
-    border: 2px solid #334155;
-    border-radius: 8px;
-    padding: 1rem;
-    min-height: 80px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: flex-start;
-}
+        .strings-output {
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            line-height: 1.8;
+            word-wrap: break-word;
+        }
 
+        .strings-output::-webkit-scrollbar {
+            width: 8px;
+        }
 
+        .strings-output::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
 
+        .strings-output::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
 
-        
+        .strings-output::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
 
         .status-bar {
             background: #1e293b;
@@ -427,26 +464,93 @@
             padding: 2rem;
         }
 
-        .string-chip {
-    background: #1e293b;
-    border: 1px solid #3b82f6;
-    border-radius: 20px;
-    padding: 6px 14px;
-    font-size: 0.9rem;
-    color: #60a5fa;
-    white-space: nowrap;
-}
-
-
         @media (max-width: 1200px) {
             .main-layout {
                 grid-template-columns: 1fr;
             }
 
             .info-panel {
-                position: static;
-                max-height: none;
-                margin-top: 2rem;
+    position: sticky;
+    top: 2rem;
+}
+
+        }
+
+        .team-section {
+            max-width: 1400px;
+            margin: 3rem auto 4rem auto;
+            padding: 0 2rem;
+            scroll-margin-top: 100px;
+        }
+
+        .team-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f1f5f9;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        .team-member {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6;
+        }
+
+        .member-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem auto;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            border: 3px solid #334155;
+            transition: border-color 0.3s ease;
+        }
+
+        .team-member:hover .member-photo {
+            border-color: #3b82f6;
+        }
+
+        .member-name {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 1200px) {
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
 
@@ -471,46 +575,35 @@
             .header-title h1 {
                 font-size: 1.5rem;
             }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-section {
+                padding: 0 1rem;
+            }
         }
 
-
-.loading-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-size: 1.1rem;
-    color: #60a5fa;
-    height: 60px;
-}
-
-.spinner {
-    width: 26px;
-    height: 26px;
-    border: 4px solid #334155;
-    border-top: 4px solid #3b82f6;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-
-
-
-
+        @media (max-width: 480px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="header">
         <div class="header-content">
-            <div class="header-icon">⚡</div>
-            <div class="header-title">
-                <h1>Grammar Analyzer</h1>
-                <div class="header-subtitle"> MISS NURUL ALIEYAH BINTI AZAM • CSC510</div>
+            <div class="header-left">
+                <div class="header-icon">⚡</div>
+                <div class="header-title">
+                    <h1>Grammar Analyzer</h1>
+                    <div class="header-subtitle">Formal Language Theory • CSC510</div>
+                </div>
+            </div>
+            <div class="header-nav">
+                <a href="#team-section" class="nav-link">Team</a>
             </div>
         </div>
     </div>
@@ -541,7 +634,7 @@
 
                 <div class="form-group">
                     <label class="form-label">
-                        <span class="form-label-icon">🎯</span>
+                        <span class="form-label-icon"></span>
                         Start Symbol (S)
                     </label>
                     <input type="text" id="startSymbol" placeholder="S" value="S">
@@ -549,11 +642,11 @@
 
                 <div class="form-group">
                     <label class="form-label">
-                        <span class="form-label-icon">📐</span>
+                        <span class="form-label-icon"></span>
                         Productions (P)
                     </label>
                     <textarea id="productions" placeholder="S -> AB, A -> ab, B -> bb">S -> AB, A -> ab, B -> bb</textarea>
-                    <div class="hint">💡 Use -> for rules, | for alternatives, e for epsilon (ε)</div>
+                    <div class="hint"> Use -> for rules, | for alternatives, e for epsilon (ε)</div>
                 </div>
 
                 <div class="progress-bar" id="progressBar">
@@ -562,11 +655,11 @@
 
                 <div class="button-group">
                     <button class="btn-secondary" onclick="clearForm()">
-                        <span>🗑️</span>
+                        <span></span>
                         Clear
                     </button>
                     <button class="btn-primary" id="analyzeBtn" onclick="analyzeGrammar()">
-                        <span>🚀</span>
+                        <span></span>
                         Analyze Grammar
                     </button>
                 </div>
@@ -574,13 +667,13 @@
 
             <div class="card">
                 <div class="card-header">
-                    <span class="card-header-icon">📊</span>
+                    <span class="card-header-icon"></span>
                     Analysis Results
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">
-                        <span class="form-label-icon">🎓</span>
+                        <span class="form-label-icon"></span>
                         Grammar Classification
                     </label>
                     <div class="result-type" id="grammarType">
@@ -590,7 +683,7 @@
 
                 <div class="form-group">
                     <label class="form-label">
-                        <span class="form-label-icon">✨</span>
+                        <span class="form-label-icon"></span>
                         Generated Strings
                     </label>
                     <div class="strings-output" id="stringsOutput">
@@ -602,13 +695,13 @@
 
         <div class="info-panel">
             <div class="panel-title">
-                <span>📚</span>
+                <span></span>
                 PSG Input Guide & Grammar Theory
             </div>
 
             <div class="info-card card-vocabulary">
                 <div class="info-card-title">
-                    <span>🔤</span>
+                    <span></span>
                     Vocabulary (V)
                 </div>
                 <div class="info-card-content">
@@ -621,7 +714,7 @@
 
             <div class="info-card card-terminals">
                 <div class="info-card-title">
-                    <span>📌</span>
+                    <span></span>
                     Terminals (T)
                 </div>
                 <div class="info-card-content">
@@ -634,7 +727,7 @@
 
             <div class="info-card card-start">
                 <div class="info-card-title">
-                    <span>🎯</span>
+                    <span></span>
                     Start Symbol (S)
                 </div>
                 <div class="info-card-content">
@@ -647,7 +740,7 @@
 
             <div class="info-card card-productions">
                 <div class="info-card-title">
-                    <span>📐</span>
+                    <span></span>
                     Productions (P)
                 </div>
                 <div class="info-card-content">
@@ -663,7 +756,7 @@
 
             <div class="chomsky-section">
                 <div class="panel-title">
-                    <span>🧠</span>
+                    <span></span>
                     Chomsky Hierarchy
                 </div>
                 <div class="chomsky-list">
@@ -688,9 +781,43 @@
         </div>
     </div>
 
+    <div class="team-section" id="team-section">
+        <div class="team-title">
+            <span>  </span>
+            Our Team
+        </div>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-photo"></div>
+                <div class="member-name">NURUL ALIEYAH BINTI AZAM</div>
+                <div class="member-role">Advisor</div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo"></div>
+                <div class="member-name">MUHAMMAD AKMAL SYAKIRIN BIN MOHD FAISAL</div>
+                <div class="member-role">2025226096</div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo"></div>
+                <div class="member-name">AHMAD IFFAT BIN ISKANDAR DZALMAN</div>
+                <div class="member-role">2025428128</div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo"></div>
+                <div class="member-name">MUHAMMAD AFIQ BIN AZMAN</div>
+                <div class="member-role">2025229238</div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo"></div>
+                <div class="member-name">NORSHUAIZAM BIN ABDUL SHUKOR</div>
+                <div class="member-role">2025229096</div>
+            </div>
+        </div>
+    </div>
+
     <div class="status-bar">
         <div class="status-text" id="statusText">● Ready</div>
-        <div class="version">v2.0.0</div>
+        <div class="version">Q3:Language and Grammar</div>
     </div>
 
     <script>
@@ -878,27 +1005,16 @@
                 return;
             }
 
-           const analyzeBtn = document.getElementById('analyzeBtn');
-analyzeBtn.disabled = true;
-showProgress(true);
-setStatus('⚡ Processing grammar rules...');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            analyzeBtn.disabled = true;
+            showProgress(true);
+            setStatus('• Analyzing grammar');
+            showProgress(true);
 
-document.getElementById('grammarType').innerHTML = `
-    <div class="loading-box">
-        <div class="spinner"></div>
-        Analyzing grammar...
-    </div>
-`;
-
-document.getElementById('stringsOutput').innerHTML = `
-    <div class="loading-box">
-        <div class="spinner"></div>
-        Generating strings...
-    </div>
-`;
+            
 
 
-            await new Promise(resolve => setTimeout(resolve, 500));
+            await new Promise(resolve => setTimeout(resolve, 700));
 
             try {
                 const analyzer = new GrammarAnalyzer(vocabulary, terminals, startSymbol, productions);
@@ -917,13 +1033,10 @@ document.getElementById('stringsOutput').innerHTML = `
                 if (strings.length === 0) {
                     stringsDiv.innerHTML = '<div class="empty-state">⚠️ No strings found within search limits.</div>';
                 } else {
-                    stringsDiv.innerHTML = strings
-    .map(s => `<span class="string-chip">${s}</span>`)
-    .join('');
-
+                    stringsDiv.textContent = strings.join('  •  ');
                 }
 
-                setStatus('✅ Analysis complete');
+                setStatus('• Analysis complete');
             } catch (error) {
                 alert('Analysis failed: ' + error.message);
                 setStatus('● Error occurred');
@@ -939,8 +1052,19 @@ document.getElementById('stringsOutput').innerHTML = `
             }
         });
 
-
-        
+        // Smooth scroll to team section
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
     </script>
 </body>
 </html>
