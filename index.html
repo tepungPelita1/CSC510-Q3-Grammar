@@ -78,22 +78,7 @@
 }
 
 
-       .info-panel::-webkit-scrollbar {
-    width: 6px;
-}
-
-.info-panel::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.info-panel::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 3px;
-}
-
-.info-panel::-webkit-scrollbar-thumb:hover {
-    background: #475569;
-}
+ 
 
 
         .panel-title {
@@ -400,43 +385,17 @@
     border: 2px solid #334155;
     border-radius: 8px;
     padding: 1rem;
-    min-height: 120px;
-
+    min-height: 80px;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
-
-    font-family: 'Consolas', 'Monaco', monospace;
-}
-
-.string-chip{
-    background:#1e293b;
-    border:1px solid #334155;
-    padding:0.5rem 0.9rem;
-    border-radius:20px;
-    color:#60a5fa;
-    font-size:0.9rem;
+    gap: 10px;
+    align-items: flex-start;
 }
 
 
 
-        .strings-output::-webkit-scrollbar {
-            width: 8px;
-        }
 
-        .strings-output::-webkit-scrollbar-track {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-
-        .strings-output::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-
-        .strings-output::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
+        
 
         .status-bar {
             background: #1e293b;
@@ -467,6 +426,17 @@
             text-align: center;
             padding: 2rem;
         }
+
+        .string-chip {
+    background: #1e293b;
+    border: 1px solid #3b82f6;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    color: #60a5fa;
+    white-space: nowrap;
+}
+
 
         @media (max-width: 1200px) {
             .main-layout {
@@ -502,6 +472,36 @@
                 font-size: 1.5rem;
             }
         }
+
+
+.loading-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    color: #60a5fa;
+    height: 60px;
+}
+
+.spinner {
+    width: 26px;
+    height: 26px;
+    border: 4px solid #334155;
+    border-top: 4px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+
+
+
     </style>
 </head>
 <body>
@@ -510,7 +510,7 @@
             <div class="header-icon">⚡</div>
             <div class="header-title">
                 <h1>Grammar Analyzer</h1>
-                <div class="header-subtitle">Formal Language Theory • CSC510</div>
+                <div class="header-subtitle"> MISS NURUL ALIEYAH BINTI AZAM • CSC510</div>
             </div>
         </div>
     </div>
@@ -878,12 +878,27 @@
                 return;
             }
 
-            const analyzeBtn = document.getElementById('analyzeBtn');
-            analyzeBtn.disabled = true;
-            showProgress(true);
-            setStatus('⚡ Analyzing grammar...');
+           const analyzeBtn = document.getElementById('analyzeBtn');
+analyzeBtn.disabled = true;
+showProgress(true);
+setStatus('⚡ Processing grammar rules...');
 
-            await new Promise(resolve => setTimeout(resolve, 700));
+document.getElementById('grammarType').innerHTML = `
+    <div class="loading-box">
+        <div class="spinner"></div>
+        Analyzing grammar...
+    </div>
+`;
+
+document.getElementById('stringsOutput').innerHTML = `
+    <div class="loading-box">
+        <div class="spinner"></div>
+        Generating strings...
+    </div>
+`;
+
+
+            await new Promise(resolve => setTimeout(resolve, 500));
 
             try {
                 const analyzer = new GrammarAnalyzer(vocabulary, terminals, startSymbol, productions);
@@ -923,6 +938,9 @@
                 analyzeGrammar();
             }
         });
+
+
+        
     </script>
 </body>
 </html>
