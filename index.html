@@ -591,6 +591,33 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Loading animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(59, 130, 246, 0.3);
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .loading-text {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
     </style>
 </head>
 <body>
@@ -762,19 +789,19 @@
                 </div>
                 <div class="chomsky-list">
                     <div class="chomsky-item">
-                        <div class="chomsky-item-title">Type 3 — Regular</div>
+                        <div class="chomsky-item-title">Type 3 – Regular</div>
                         <div class="chomsky-item-desc">At most one non-terminal on right side.</div>
                     </div>
                     <div class="chomsky-item">
-                        <div class="chomsky-item-title">Type 2 — Context-Free</div>
+                        <div class="chomsky-item-title">Type 2 – Context-Free</div>
                         <div class="chomsky-item-desc">Exactly one non-terminal on left side.</div>
                     </div>
                     <div class="chomsky-item">
-                        <div class="chomsky-item-title">Type 1 — Context-Sensitive</div>
+                        <div class="chomsky-item-title">Type 1 – Context-Sensitive</div>
                         <div class="chomsky-item-desc">Length of left ≤ right side.</div>
                     </div>
                     <div class="chomsky-item">
-                        <div class="chomsky-item-title">Type 0 — Unrestricted</div>
+                        <div class="chomsky-item-title">Type 0 – Unrestricted</div>
                         <div class="chomsky-item-desc">No restrictions on productions.</div>
                     </div>
                 </div>
@@ -814,7 +841,7 @@
 
     <div class="team-member">
         <div class="member-photo">
-            <img src="images/Afiq.jpg" alt="Afiq">
+            <img src="images/Afiq.png" alt="Afiq">
         </div>
         <div class="member-name">MUHAMMAD AFIQ BIN AZMAN</div>
         <div class="member-role">2025229238</div>
@@ -893,194 +920,195 @@
                                 if (r.includes(this.startSymbol) && r !== 'e') {
                                     isType1 = false;
                                     break;
-                                }
                             }
                         }
-                    } else if (lenLhs > lenRhs) {
-                        isType1 = false;
                     }
-
-                    if (lenLhs !== 1 || !this.nonTerminals.has(lhs)) {
-                        isType2 = false;
-                        isType3 = false;
-                    }
-
-                    if (isType3 && lenLhs === 1 && this.nonTerminals.has(lhs)) {
-                        if (rhs === 'e') continue;
-
-                        let validT3 = true;
-                        let nonTerminalCount = 0;
-                        let nonTerminalPosition = -1;
-
-                        for (let i = 0; i < rhs.length; i++) {
-                            const char = rhs[i];
-                            if (this.nonTerminals.has(char)) {
-                                nonTerminalCount++;
-                                nonTerminalPosition = i;
-                            } else if (!this.terminals.has(char)) {
-                                validT3 = false;
-                                break;
-                            }
-                        }
-
-                        if (nonTerminalCount > 1) validT3 = false;
-                        else if (nonTerminalCount === 1 && nonTerminalPosition !== rhs.length - 1) validT3 = false;
-
-                        if (!validT3) isType3 = false;
-                    }
+                } else if (lenLhs > lenRhs) {
+                    isType1 = false;
                 }
 
-                if (isType3) return [3, "Regular Grammar"];
-                if (isType2) return [2, "Context-Free Grammar"];
-                if (isType1) return [1, "Context-Sensitive Grammar"];
-                return [0, "Unrestricted Grammar"];
-            }
+                if (lenLhs !== 1 || !this.nonTerminals.has(lhs)) {
+                    isType2 = false;
+                    isType3 = false;
+                }
 
-            generateStrings(maxDepth = 15, maxResults = 20) {
-                const results = new Set();
-                const queue = [[this.startSymbol, 0]];
-                const visited = new Set([this.startSymbol]);
+                if (isType3 && lenLhs === 1 && this.nonTerminals.has(lhs)) {
+                    if (rhs === 'e') continue;
 
-                while (queue.length > 0 && results.size < maxResults) {
-                    const [current, depth] = queue.shift();
+                    let validT3 = true;
+                    let nonTerminalCount = 0;
+                    let nonTerminalPosition = -1;
 
-                    let isTerminalString = true;
-                    for (let char of current) {
+                    for (let i = 0; i < rhs.length; i++) {
+                        const char = rhs[i];
                         if (this.nonTerminals.has(char)) {
-                            isTerminalString = false;
+                            nonTerminalCount++;
+                            nonTerminalPosition = i;
+                        } else if (!this.terminals.has(char)) {
+                            validT3 = false;
                             break;
                         }
                     }
 
-                    if (isTerminalString) {
-                        results.add(current === '' ? 'ε' : current);
-                        continue;
-                    }
+                    if (nonTerminalCount > 1) validT3 = false;
+                    else if (nonTerminalCount === 1 && nonTerminalPosition !== rhs.length - 1) validT3 = false;
 
-                    if (depth >= maxDepth) continue;
+                    if (!validT3) isType3 = false;
+                }
+            }
 
-                    for (let [lhs, rhs] of this.productions) {
-                        const rhsActual = rhs === 'e' ? '' : rhs;
+            if (isType3) return [3, "Regular Grammar"];
+            if (isType2) return [2, "Context-Free Grammar"];
+            if (isType1) return [1, "Context-Sensitive Grammar"];
+            return [0, "Unrestricted Grammar"];
+        }
 
-                        let startIdx = 0;
-                        while (true) {
-                            const idx = current.indexOf(lhs, startIdx);
-                            if (idx === -1) break;
+        generateStrings(maxDepth = 15, maxResults = 20) {
+            const results = new Set();
+            const queue = [[this.startSymbol, 0]];
+            const visited = new Set([this.startSymbol]);
 
-                            const newStr = current.substring(0, idx) + rhsActual + current.substring(idx + lhs.length);
+            while (queue.length > 0 && results.size < maxResults) {
+                const [current, depth] = queue.shift();
 
-                            if (newStr.length <= 30 && !visited.has(newStr)) {
-                                visited.add(newStr);
-                                queue.push([newStr, depth + 1]);
-                            }
-
-                            startIdx = idx + 1;
-                        }
+                let isTerminalString = true;
+                for (let char of current) {
+                    if (this.nonTerminals.has(char)) {
+                        isTerminalString = false;
+                        break;
                     }
                 }
 
-                return Array.from(results).sort((a, b) => {
-                    const lenA = a === 'ε' ? 0 : a.length;
-                    const lenB = b === 'ε' ? 0 : b.length;
-                    if (lenA !== lenB) return lenA - lenB;
-                    return a.localeCompare(b);
-                });
+                if (isTerminalString) {
+                    results.add(current === '' ? 'ε' : current);
+                    continue;
+                }
+
+                if (depth >= maxDepth) continue;
+
+                for (let [lhs, rhs] of this.productions) {
+                    const rhsActual = rhs === 'e' ? '' : rhs;
+
+                    let startIdx = 0;
+                    while (true) {
+                        const idx = current.indexOf(lhs, startIdx);
+                        if (idx === -1) break;
+
+                        const newStr = current.substring(0, idx) + rhsActual + current.substring(idx + lhs.length);
+
+                        if (newStr.length <= 30 && !visited.has(newStr)) {
+                            visited.add(newStr);
+                            queue.push([newStr, depth + 1]);
+                        }
+
+                        startIdx = idx + 1;
+                    }
+                }
             }
+
+            return Array.from(results).sort((a, b) => {
+                const lenA = a === 'ε' ? 0 : a.length;
+                const lenB = b === 'ε' ? 0 : b.length;
+                if (lenA !== lenB) return lenA - lenB;
+                return a.localeCompare(b);
+            });
+        }
+    }
+
+    function setStatus(text) {
+        document.getElementById('statusText').textContent = text;
+    }
+
+    function showProgress(show) {
+        document.getElementById('progressBar').style.display = show ? 'block' : 'none';
+    }
+
+    function clearForm() {
+        document.getElementById('vocabulary').value = '';
+        document.getElementById('terminals').value = '';
+        document.getElementById('startSymbol').value = '';
+        document.getElementById('productions').value = '';
+        
+        const typeDiv = document.getElementById('grammarType');
+        typeDiv.textContent = '⏳ Run analysis to see results';
+        typeDiv.className = 'result-type';
+        
+        document.getElementById('stringsOutput').innerHTML = '<div class="empty-state">Strings will appear here after analysis...</div>';
+        setStatus('● Form cleared');
+    }
+
+    async function analyzeGrammar() {
+        const vocabulary = document.getElementById('vocabulary').value;
+        const terminals = document.getElementById('terminals').value;
+        const startSymbol = document.getElementById('startSymbol').value;
+        const productions = document.getElementById('productions').value;
+
+        if (!vocabulary || !terminals || !startSymbol || !productions) {
+            alert('Please fill in all fields.');
+            return;
         }
 
-        function setStatus(text) {
-            document.getElementById('statusText').textContent = text;
-        }
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const typeDiv = document.getElementById('grammarType');
+        
+        analyzeBtn.disabled = true;
+        showProgress(true);
+        setStatus('• Analyzing grammar');
+        
+        // Add loading animation to result type
+        typeDiv.innerHTML = '<span class="loading-spinner"></span><span class="loading-text">Analyzing grammar...</span>';
+        typeDiv.className = 'result-type';
 
-        function showProgress(show) {
-            document.getElementById('progressBar').style.display = show ? 'block' : 'none';
-        }
+        await new Promise(resolve => setTimeout(resolve, 700));
 
-        function clearForm() {
-            document.getElementById('vocabulary').value = '';
-            document.getElementById('terminals').value = '';
-            document.getElementById('startSymbol').value = '';
-            document.getElementById('productions').value = '';
+        try {
+            const analyzer = new GrammarAnalyzer(vocabulary, terminals, startSymbol, productions);
+            const [typeCode, typeDesc] = analyzer.determineType();
+            const strings = analyzer.generateStrings(15, 20);
+
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            const icons = { 3: '🟢', 2: '🔵', 1: '🟡', 0: '🔴' };
             
-            const typeDiv = document.getElementById('grammarType');
+            typeDiv.textContent = `${icons[typeCode]} Type ${typeCode}: ${typeDesc}`;
+            typeDiv.className = `result-type type-${typeCode}`;
+
+            const stringsDiv = document.getElementById('stringsOutput');
+            if (strings.length === 0) {
+                stringsDiv.innerHTML = '<div class="empty-state">⚠️ No strings found within search limits.</div>';
+            } else {
+                stringsDiv.textContent = strings.join('  •  ');
+            }
+
+            setStatus('• Analysis complete');
+        } catch (error) {
+            alert('Analysis failed: ' + error.message);
+            setStatus('● Error occurred');
             typeDiv.textContent = '⏳ Run analysis to see results';
             typeDiv.className = 'result-type';
-            
-            document.getElementById('stringsOutput').innerHTML = '<div class="empty-state">Strings will appear here after analysis...</div>';
-            setStatus('● Form cleared');
+        } finally {
+            showProgress(false);
+            analyzeBtn.disabled = false;
         }
+    }
 
-        async function analyzeGrammar() {
-            const vocabulary = document.getElementById('vocabulary').value;
-            const terminals = document.getElementById('terminals').value;
-            const startSymbol = document.getElementById('startSymbol').value;
-            const productions = document.getElementById('productions').value;
-
-            if (!vocabulary || !terminals || !startSymbol || !productions) {
-                alert('Please fill in all fields.');
-                return;
-            }
-
-            const analyzeBtn = document.getElementById('analyzeBtn');
-            analyzeBtn.disabled = true;
-            showProgress(true);
-            setStatus('• Analyzing grammar');
-            showProgress(true);
-
-            
-
-
-            await new Promise(resolve => setTimeout(resolve, 700));
-
-            try {
-                const analyzer = new GrammarAnalyzer(vocabulary, terminals, startSymbol, productions);
-                const [typeCode, typeDesc] = analyzer.determineType();
-                const strings = analyzer.generateStrings(15, 20);
-
-                await new Promise(resolve => setTimeout(resolve, 500));
-
-                const typeDiv = document.getElementById('grammarType');
-                const icons = { 3: '🟢', 2: '🔵', 1: '🟡', 0: '🔴' };
-                
-                typeDiv.textContent = `${icons[typeCode]} Type ${typeCode}: ${typeDesc}`;
-                typeDiv.className = `result-type type-${typeCode}`;
-
-                const stringsDiv = document.getElementById('stringsOutput');
-                if (strings.length === 0) {
-                    stringsDiv.innerHTML = '<div class="empty-state">⚠️ No strings found within search limits.</div>';
-                } else {
-                    stringsDiv.textContent = strings.join('  •  ');
-                }
-
-                setStatus('• Analysis complete');
-            } catch (error) {
-                alert('Analysis failed: ' + error.message);
-                setStatus('● Error occurred');
-            } finally {
-                showProgress(false);
-                analyzeBtn.disabled = false;
-            }
+    document.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+            analyzeGrammar();
         }
+    });
 
-        document.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
-                analyzeGrammar();
+    // Smooth scroll to team section
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
             }
         });
-
-        // Smooth scroll to team section
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+    });
+</script>
